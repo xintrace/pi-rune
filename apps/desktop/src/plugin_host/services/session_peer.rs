@@ -581,10 +581,11 @@ impl theme_binding::Service for ThemeHost {
 /// Builds the `Theme` service object (`Current`, `IsDark`, `Resolve`, `Font`, `Changed`).
 pub(super) fn build_theme(ctx: &mut HostCtx<'_>, vmx: &Rc<Vmx>, obj: Val) -> JsResult<()> {
     theme_binding::register(ctx, obj, spec_half(vmx.half.kind), Rc::new(ThemeHost))?;
-    // Handwritten opt-out (`rust: false`): falls back to `"Inter"` for any non-`"mono"` string.
+    // Handwritten opt-out (`rust: false`): falls back to the UI default (`UI_FONTS[0]`, the
+    // platform's own face) for any non-`"mono"` string.
     method(ctx, obj, theme_binding::KEY_FONT.as_str(), |ctx, args| {
         let family = arg_str(ctx, args, 0)?;
-        Ok(ctx.new_str(if family == "mono" { "OpenMono" } else { "Inter" }))
+        Ok(ctx.new_str(if family == "mono" { "OpenMono" } else { crate::settings::UI_FONTS[0].family }))
     });
     lazy_signals(ctx, vmx, obj, theme_binding::SERVICE, theme_binding::SIGNALS)
 }

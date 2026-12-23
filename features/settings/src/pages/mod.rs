@@ -63,8 +63,6 @@ pub struct State {
     pub theme_picker: theme_picker::State,
     /// About's wordmark, which scrambles each time the page shows.
     pub wordmark: about::Wordmark,
-    /// About's third-party notices dialog state.
-    pub about_notices: about::NoticesState,
     pub shortcuts: shortcuts::State,
     pub projects: projects::State,
     pub worktrees: worktrees::State,
@@ -179,7 +177,6 @@ pub fn show_page(host: &mut dyn SettingsHost, page: Page) {
     if host.settings_pages().page == Page::About {
         let now = host.clock();
         host.settings_pages_mut().wordmark.activate(false, now);
-        about::close_notices(host);
     }
     host.settings_pages_mut().page = page;
     // Wake plugins contributing to the newly selected page synchronously so Frame N renders the

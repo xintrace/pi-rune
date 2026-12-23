@@ -444,17 +444,6 @@ fn off_checkout_ancestors(s: &App, srv: &ServerKey, id: &str) -> Vec<String> {
     via_peer.unwrap_or_else(|| walk(&[]))
 }
 
-/// Whether `id` or any of its ancestors on `srv` satisfies `pred` without swapping checkouts.
-#[cfg(not(target_arch = "wasm32"))]
-pub(crate) fn ancestors_any_on(s: &App, srv: &ServerKey, id: &str, pred: impl FnMut(&str) -> bool) -> bool {
-    if srv == crate::servers::runtime::active(s) {
-        ancestors_here(s, id).any(pred)
-    } else {
-        let mut pred = pred;
-        off_checkout_ancestors(s, srv, id).iter().any(|a| pred(a.as_str()))
-    }
-}
-
 pub fn note_parent(s: &mut App, id: &str, parent: &str) {
     let srv = server(s);
     if rune::Tracked::untracked(&s.services.session_states).parent(&srv, id) != Some(parent) {

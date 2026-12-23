@@ -641,7 +641,9 @@ mod lazy {
             finish_key_open(s, tx);
             return true;
         }
-        let cycle = if Bind::Variant.matches_tx(ev, tx) && s.has_effort() { Some((Kind::Effort, false)) }
+        let cycle = if Bind::Agent.matches_tx(ev, tx) && s.picker_agent_enabled() { Some((Kind::Agent, false)) }
+            else if Bind::AgentBack.matches_tx(ev, tx) && s.picker_agent_enabled() { Some((Kind::Agent, true)) }
+            else if Bind::Variant.matches_tx(ev, tx) && s.has_effort() { Some((Kind::Effort, false)) }
             else { None };
         if let Some((kind, backwards)) = cycle {
             <App as PickerHost>::cycle_picker(s, kind, backwards, tx);

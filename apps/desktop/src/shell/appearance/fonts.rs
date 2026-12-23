@@ -1,7 +1,8 @@
 //! On-demand registration of optional bundled fonts (`CommitMono`).
 //!
-//! Default UI (`Inter`) and code/terminal (`OpenMono`) faces load at launch, while Nerd Fonts
-//! icons (`OpenMono-Icons.ttf`) defer via `App::lazy_pua_fonts` (native) or `TERMINAL_FONTS`
+//! The bundled UI fallback (`Inter`, behind the platform's own face) and code/terminal (`OpenMono`)
+//! faces load at launch, while Nerd Fonts icons (`OpenMono-Icons.ttf`) defer via
+//! `App::lazy_pua_fonts` (native) or `TERMINAL_FONTS`
 //! (`wasm32`). `CommitMono` (~1.05 MiB across four raw static OTF cuts; ~196 KiB Brotli on web)
 //! stays completely unloaded (unmapped under `cfg(bundle_assets)` and unfetched on `wasm32`)
 //! until saved settings, CLI/query flags, Settings › Appearance, or the Terminal font knob selects

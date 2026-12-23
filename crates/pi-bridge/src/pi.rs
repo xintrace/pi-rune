@@ -11,6 +11,8 @@ use serde_json::{Value, json};
 
 use crate::sessions::ModelRef;
 
+pub const VERSION: &str = include_str!("../../../PI_VERSION");
+
 #[derive(Clone, Debug)]
 pub struct ModelInfo {
     pub id: String,
@@ -77,22 +79,6 @@ impl Catalog {
         )
     }
 
-    pub fn config_json(&self) -> Value {
-        if self.current.is_empty() {
-            return json!([]);
-        }
-        json!([{
-            "type": "document",
-            "info": {
-                "model": {
-                    "model": self.current.id,
-                    "providerID": self.current.provider,
-                    "variant": self.thinking,
-                }
-            }
-        }])
-    }
-
     pub fn default_model(&self) -> Option<ModelRef> {
         (!self.current.is_empty()).then(|| self.current.clone())
     }
@@ -110,6 +96,9 @@ pub fn pi_binary() -> String {
             return bin;
         }
     }
+    if let Some(bundled) = bundled_pi_binary() {
+        return bundled.to_string_lossy().into_owned();
+    }
     let home = std::env::var("HOME").unwrap_or_default();
     let candidates = [
         format!("{home}/.local/bin/pi"),
@@ -122,6 +111,17 @@ pub fn pi_binary() -> String {
         }
     }
     "pi".to_owned()
+}
+
+fn bundled_pi_binary() -> Option<PathBuf> {
+    let exe_dir = std::env::current_exe().ok()?.parent()?.to_path_buf();
+    let name = if cfg!(windows) { "pi.exe" } else { "pi" };
+    let sibling = exe_dir.join(name);
+    if sibling.is_file() {
+        return Some(sibling);
+    }
+    let resource = exe_dir.parent()?.join("Resources").join("pi").join(name);
+    resource.is_file().then_some(resource)
 }
 
 #[derive(Clone)]
@@ -138,6 +138,16 @@ impl Worker {
         session_id: Option<&str>,
         on_line: impl Fn(Value) + Send + 'static,
     ) -> std::io::Result<Self> {
+        Self::spawn_with_env(cwd, session_path, session_id, &[], on_line)
+    }
+
+    pub fn spawn_with_env(
+        cwd: &str,
+        session_path: Option<&Path>,
+        session_id: Option<&str>,
+        env: &[(&str, &str)],
+        on_line: impl Fn(Value) + Send + 'static,
+    ) -> std::io::Result<Self> {
         let mut command = Command::new(pi_binary());
         command.arg("--mode").arg("rpc");
         if let Some(path) = session_path {
@@ -149,6 +159,9 @@ impl Worker {
         }
         if Path::new(cwd).is_dir() {
             command.current_dir(cwd);
+        }
+        for (key, value) in env {
+            command.env(key, value);
         }
         command
             .stdin(Stdio::piped())

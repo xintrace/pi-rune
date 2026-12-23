@@ -534,8 +534,7 @@ pub fn apply_reply(host: &mut dyn SettingsHost, reply: SettingsReply, tx: &mut T
                 Err(e) => host.toast_failed_wire(t!("rune.settings.project.saveFailed").into(), &e),
             }
         }
-        SettingsReply::ProviderDisconnected { server, name, result } => {
-            let ok = result.is_ok();
+        SettingsReply::ProviderDisconnected { name, result, .. } => {
             match result {
                 Ok(()) => host.toast_succeed(
                     t!("provider.disconnect.toast.disconnected.title", provider = name),
@@ -543,18 +542,13 @@ pub fn apply_reply(host: &mut dyn SettingsHost, reply: SettingsReply, tx: &mut T
                 ),
                 Err(e) => host.toast_fail(t!("common.requestFailed").into(), e),
             }
-            if ok {
-            }
             host.sync_catalogs(None);
         }
-        SettingsReply::AccountWriteSettled { server, title, description, result } => {
-            let ok = result.is_ok();
+        SettingsReply::AccountWriteSettled { title, description, result, .. } => {
             match result {
                 Ok(()) if !title.is_empty() => host.toast_succeed(title, description),
                 Ok(()) => {}
                 Err(e) => host.toast_fail(t!("common.requestFailed").into(), e),
-            }
-            if ok {
             }
             host.sync_catalogs(None);
         }

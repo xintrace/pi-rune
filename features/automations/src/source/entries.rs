@@ -578,24 +578,20 @@ fn default_draft_dir(s: &dyn AutomationsHost, server: &ServerKey) -> Option<Stri
 pub fn draft_target(s: &dyn AutomationsHost, selected: Option<&Entry>) -> Option<(ServerKey, String)> {
     let st = s.automations();
     if let Some(entry) = selected {
-        let srv = st.servers.get(&entry.server)?;
-        let offered = srv.commands.get(&entry.row.directory) == Some(&CmdOffer::Offered)
-            || srv.commands.get("") == Some(&CmdOffer::Offered);
-        return offered.then(|| (entry.server.clone(), entry.row.directory.clone()));
+        st.servers.get(&entry.server)?;
+        let directory = (!entry.row.directory.is_empty())
+            .then(|| entry.row.directory.clone())
+            .or_else(|| default_draft_dir(s, &entry.server))?;
+        return Some((entry.server.clone(), directory));
     }
     let active = s.active_server();
     let pick = |key: &ServerKey, srv: &ServerState| -> Option<String> {
-        if let Some((d, _)) = srv
+        srv
             .commands
             .iter()
             .find(|(d, c)| !d.is_empty() && **c == CmdOffer::Offered)
-        {
-            return Some(d.clone());
-        }
-        if srv.commands.get("") == Some(&CmdOffer::Offered) {
-            return default_draft_dir(s, key);
-        }
-        None
+            .map(|(d, _)| d.clone())
+            .or_else(|| default_draft_dir(s, key))
     };
     if let Some(dir) = st.servers.get(active).and_then(|srv| pick(active, srv)) {
         return Some((active.clone(), dir));

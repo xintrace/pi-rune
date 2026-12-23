@@ -185,11 +185,6 @@ pub fn mark_pasted(plugin: &str, index: usize) {
     });
 }
 
-#[cfg(not(target_arch = "wasm32"))]
-pub fn take_pasted(plugin: &str, index: usize) -> bool {
-    PASTED.with(|p| p.borrow_mut().remove(&(plugin.to_owned(), index)))
-}
-
 pub fn is_composing(app: &App, plugin: &str, index: usize) -> bool {
     rune::Tracked::untracked(&app.plugins).editors.borrow().get(plugin, index).is_some_and(|t| t.preedit().is_some())
 }

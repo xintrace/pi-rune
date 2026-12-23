@@ -339,12 +339,7 @@ fn content_region_inputs(s: &dyn SettingsHost, p: &Pal, page: &Page, frame: &Fra
             .hash(&mut h),
         Page::About => {
             let info = s.about_info();
-            (
-                &info.version,
-                info.other_contributors,
-                opencode_ui::scroller::gutter("settings-about-notices") > 0.0,
-            )
-                .hash(&mut h);
+            (&info.version, info.other_contributors).hash(&mut h);
         }
         _ => {}
     }

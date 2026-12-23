@@ -21,8 +21,6 @@ mod wake;
 
 use std::sync::{Arc, Mutex};
 
-#[cfg(not(target_arch = "wasm32"))]
-use opencode_feature_workspace_tools::rune_mcp::RPC_ATTACHED_BROWSER_MCP_ERROR;
 use opencode_feature_workspace_tools::rune_mcp::{
     McpRoute, McpTab, REMOTE_BROWSER_MCP_ERROR, REMOTE_HOST_CONTROL_MCP_ERROR, RuneMcpHost,
     WindowMcp, is_host_control_tool, tools,

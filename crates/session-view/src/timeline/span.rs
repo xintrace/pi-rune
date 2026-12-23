@@ -28,35 +28,6 @@ pub(super) struct SpanOut {
 }
 
 impl SpanOut {
-    pub fn flatten(self) -> Vec<RowSpec> {
-        let total = self.chunks.iter().map(|c| c.len()).sum();
-        let mut out = Vec::with_capacity(total);
-        let turns = &self.turns;
-        for chunk in self.chunks {
-            out.extend(chunk.iter().cloned().map(|mut r| {
-                match &mut r.content {
-                    RowContent::Turn {
-                        start, end, detail, ..
-                    } => {
-                        if let Ok(i) = turns.binary_search_by_key(start, |m| m.start) {
-                            *end = turns[i].end;
-                            detail.live &= turns[i].live;
-                            detail.shimmers &= turns[i].live;
-                        }
-                    }
-                    RowContent::ToolImages { start, end, .. } => {
-                        if let Ok(i) = turns.binary_search_by_key(&(*start as usize), |m| m.start) {
-                            *end = turns[i].end as u32;
-                        }
-                    }
-                    _ => {}
-                }
-                r
-            }));
-        }
-        out
-    }
-
     pub fn shift_by(&mut self, by: usize) {
         for chunk in &mut self.chunks {
             *chunk = chunk

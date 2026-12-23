@@ -3,8 +3,8 @@
 
 use super::{SETTINGS_PAGES, SETTINGS_SCREEN};
 use opencode_feature_settings::{
-    ABOUT_NOTICES_OVERLAY_ID, OVERLAY_ID, PROVIDER_REMOVAL_OVERLAY_ID, Scheme, Settings,
-    THEME_PICKER_OVERLAY_ID, WORKTREE_DELETE_OVERLAY_ID, change_settings, pages, set_fold_user, set_scheme,
+    OVERLAY_ID, PROVIDER_REMOVAL_OVERLAY_ID, Scheme, Settings, THEME_PICKER_OVERLAY_ID,
+    WORKTREE_DELETE_OVERLAY_ID, change_settings, pages, set_fold_user, set_scheme,
 };
 use opencode_kernel::{CommandEntry, Feature, KernelBuilder, OverlayRegistration};
 use opencode_kit::model::Project;
@@ -276,14 +276,6 @@ impl Feature<App> for SettingsFeature {
             |s, _| s.set_text_renderer(s.settings.text_renderer.cycle()),
         ));
         use super::split::{self, SettingsOverlay};
-        builder.register_overlay(
-            OverlayRegistration::<App>::new(ABOUT_NOTICES_OVERLAY_ID)
-                .with_render(crate::overlays::layer::ACTION_DIALOG, |s, cx| {
-                    split::render_overlay(s, cx, SettingsOverlay::AboutNotices)
-                })
-                .above(crate::terminal::PASTE_OVERLAY_ID)
-                .with_dismiss(|s, tx| split::dismiss_overlay(s, tx, SettingsOverlay::AboutNotices)),
-        );
         builder.register_overlay(
             OverlayRegistration::<App>::new(WORKTREE_DELETE_OVERLAY_ID)
                 .with_render(crate::overlays::layer::ACTION_DIALOG, |s, cx| {

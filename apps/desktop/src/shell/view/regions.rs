@@ -143,7 +143,6 @@ pub(super) fn settings_region(s: &App, p: &Pal, settings_sz: (f32, f32)) -> El {
         [
             "settings",
             "settings-nav-groups",
-            "settings-about-notices",
             "settings-theme-picker-scroll",
             "settings-results-scroll",
         ]

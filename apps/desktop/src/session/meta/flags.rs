@@ -181,11 +181,6 @@ pub(crate) fn mcp_apps_disabled(s: &App, session: &str) -> bool {
     session_flag_map(s, session, false).is_some_and(|m| m.get("mcp_apps").copied() != Some(true))
 }
 
-#[cfg(not(target_arch = "wasm32"))]
-pub(crate) fn set_cached_server_flag(s: &mut App, server: &ServerKey, name: &str, enabled: bool) {
-    s.kernel.slots.get_mut(&FLAGS).set_cached_default(server, name, enabled);
-}
-
 /// The server's `full_codemode` flag (`packages/app/src/session/timeline/message-timeline.tsx:126`).
 pub(crate) fn full_codemode(s: &App, session: &str) -> bool {
     flag(s, session, "full_codemode")

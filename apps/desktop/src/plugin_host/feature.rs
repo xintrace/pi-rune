@@ -8,8 +8,6 @@ pub(crate) use caches::surface_key_session;
 use rune::{KeyEvent, Tx};
 
 use crate::App;
-#[cfg(not(target_arch = "wasm32"))]
-use crate::plugin_host::Overlay;
 use crate::plugin_host::{
     bump, dialog_view_in, dormant, has_running_slot, has_slot, memory, popover_view, requests,
     runtime, services, trust_dialog, ui, window_overlay_slots,

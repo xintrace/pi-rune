@@ -765,17 +765,12 @@ macro_rules! engine_cap_getters {
 
 engine_cap_getters!(
     downloads, policy, prompts,
-    #[allow(dead_code)] popups,
     find,
-    #[allow(dead_code)] context_menu,
     partitions, remote_proxy,
     agent_tools, preview, extensions, permission_sync, frame_authority, agent_files,
-    #[allow(dead_code)] passkeys,
     trace_isolation, menu_extras, tab_lifecycle, tab_hibernation, host_clipboard,
     #[cfg(target_os = "linux")] x11_clipboard,
     retain_hidden_frame,
-    #[allow(dead_code)] os_sandbox,
-    #[allow(dead_code)] software_frames,
 );
 
 /// One-shot background update check per `BrowserHost`, started once the first page reaches `Ready`.

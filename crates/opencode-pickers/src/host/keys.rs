@@ -203,6 +203,8 @@ fn picker_keys_ops(s: &mut dyn ops::HostOps, ev: &KeyEvent, tx: &mut Tx) -> bool
     use opencode_ui::keymap::base::Bind;
     if Bind::Model.matches_tx(ev, tx) { s.open_picker_with(Kind::Model, menu::Gesture::Keyboard(menu::EntryFocus::First), tx); return true; }
     let cycle = match () {
+        _ if Bind::Agent.matches_tx(ev, tx) && s.picker_agent_enabled() => Some((Kind::Agent, false)),
+        _ if Bind::AgentBack.matches_tx(ev, tx) && s.picker_agent_enabled() => Some((Kind::Agent, true)),
         _ if Bind::Variant.matches_tx(ev, tx) && s.has_effort() => Some((Kind::Effort, false)),
         _ => None,
     };

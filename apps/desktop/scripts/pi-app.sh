@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds pi-rune.app from the OpenCode Desktop package and keeps the Pi bridge inside the bundle.
+# Builds pi-rune.app with the bridge and pinned Pi runtime inside the bundle.
 set -euo pipefail
 
 cd "$(dirname "$0")/../../.."
@@ -16,6 +16,8 @@ cargo build -p pi-bridge
 OPENCODE_RUNE_APP_NAME="$APP_NAME" \
 OPENCODE_RUNE_BUNDLE_ID="$BUNDLE_ID" \
   apps/desktop/scripts/bundle.sh "$ROOT/target/debug/opencode-desktop"
+bash "$ROOT/scripts/guardrails/run-js.sh" "$ROOT/scripts/fetch-pi.mjs" \
+  --dest "$APP/Contents/Resources"
 
 pkill -f "$APP/Contents/MacOS/opencode-desktop" 2>/dev/null || true
 pkill -f "$APP/Contents/MacOS/pi-bridge" 2>/dev/null || true

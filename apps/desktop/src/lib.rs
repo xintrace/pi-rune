@@ -304,8 +304,9 @@ pub(crate) fn init_features() {
     });
 }
 
-/// The app's fonts (`packages/app/src/index.css`, `opencode#64797`): Inter (variable) for UI,
-/// and OpenMono Regular (weights below 600), Bold (600 and up), and Italic eagerly at launch;
+/// The app's fonts (`packages/app/src/index.css`, `opencode#64797`): the platform's own system sans
+/// for UI (`UI_FONTS[0]`) with Inter (variable) as the bundled face behind it, and OpenMono Regular
+/// (weights below 600), Bold (600 and up), and Italic eagerly at launch;
 /// Nerd Fonts icons (`OpenMono-Icons.ttf`, 2.03 MiB) defer via `App::lazy_pua_fonts` until a PUA
 /// glyph is shaped; optional raw OTF `CommitMono` cuts (1.05 MiB) register on demand via
 /// zero-copy `Tx::add_static_font` only when selected. Packaged macOS builds (`bundle_assets`)
@@ -389,7 +390,7 @@ fn view_app(s: &App, cx: &mut rune::Cx<App>) -> rune::El {
 /// The app's spec: `init` makes its state (`App::new`, or `App::empty`).
 pub(crate) fn spec(init: fn() -> App) -> AppSpec<App> {
     init_features();
-    #[cfg(not(target_arch = "wasm32"))] rune::ImageCache::seed_default_svg_fonts_if_unset(fonts(), appearance::UI_FONTS[0].family);
+    #[cfg(not(target_arch = "wasm32"))] rune::ImageCache::seed_default_svg_fonts_if_unset(fonts(), appearance::UI_FALLBACK_FAMILY);
     rune::text::set_face_weights(appearance::FACE_WEIGHTS);
     // Desktop's base.css sets `text-wrap-style: pretty` on every element.
     rune::text::set_pretty_wrap(true);

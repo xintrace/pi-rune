@@ -134,14 +134,6 @@ fn read_main_plugin_strict(state: &OfficialState<'_>, plugin_id: &str, key: &str
     lookup_fallback(state, &format!("plugin.{plugin_id}"), key, &format!("extension.{plugin_id}"), key)
 }
 
-/// Unwraps a legacy JSON value.
-fn unwrap_json_string(v: Value) -> Value {
-    match v {
-        Value::String(ref s) => serde_json::from_str::<Value>(s.strip_prefix('\u{feff}').unwrap_or(s)).unwrap_or(v),
-        other => other,
-    }
-}
-
 fn parse_bool_or_enabled(v: Value) -> Option<bool> {
     v.as_bool().or_else(|| v.get("enabled")?.as_bool())
 }
@@ -150,7 +142,7 @@ fn parse_bool_or_enabled(v: Value) -> Option<bool> {
 /// open-in, and review preferences.
 pub(super) fn collect_plugin_prefs(
     state: &OfficialState<'_>,
-    native_settings: &Value,
+    _native_settings: &Value,
     raw_layout: Option<&Value>,
     raw_review_panel: Option<&Value>,
     budget: &mut usize,

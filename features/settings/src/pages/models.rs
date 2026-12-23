@@ -8,7 +8,6 @@ use std::cell::{Cell, RefCell};
 use std::collections::HashSet;
 use std::hash::{DefaultHasher, Hash, Hasher};
 use std::rc::Rc;
-use std::time::Duration;
 
 use opencode_i18n::t;
 use opencode_ui::focus::FocusExt;
@@ -16,7 +15,7 @@ use opencode_ui::popup::{self, Item, Menu, PopupHost};
 use opencode_ui::virtual_key::with_prefixed_key;
 use opencode_ui::widgets::{self, badge};
 use opencode_ui::model_paint::Event as PaintEvent;
-use rune::{Align, Cursor, Drag, DragHandler, El, Phase, PointerButton, Tx, WakeKey, col, el, icon, row, text};
+use rune::{Align, Cursor, Drag, DragHandler, El, Phase, PointerButton, Tx, col, el, icon, row, text};
 use rune_kit::Switch;
 use rune_theme_opencode::icons as ic;
 use serde_json::{Value, json};
@@ -77,18 +76,6 @@ impl Folds {
             shut.insert(provider.to_owned());
         }
         Self::save(s, shut);
-    }
-
-    /// Expands only the specified keys so the saved layout of other providers is kept (`models.tsx:135`).
-    fn expand(s: &mut dyn SettingsHost, providers: &[&str]) {
-        let mut shut = s.settings_pages().collapsed.with(s, Clone::clone);
-        let mut changed = false;
-        for p in providers {
-            changed |= shut.remove(*p);
-        }
-        if changed {
-            Self::save(s, shut);
-        }
     }
 
     fn save(s: &mut dyn SettingsHost, shut: HashSet<String>) {

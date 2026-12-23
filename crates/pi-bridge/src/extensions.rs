@@ -317,3 +317,57 @@ pub fn mcps(directory: Option<&str>) -> Value {
     }
     Value::Array(out)
 }
+
+fn config_doc(path: &Path, info: Value) -> Value {
+    json!({
+        "type": "document",
+        "path": path.to_string_lossy(),
+        "info": info,
+    })
+}
+
+fn settings_doc(path: &Path, model: Option<&Value>) -> Value {
+    let settings = read_json(path).unwrap_or(Value::Null);
+    let mut info = serde_json::Map::new();
+    if let Some(model) = model {
+        info.insert("model".to_owned(), model.clone());
+    }
+    if let Some(packages) = settings.get("packages").and_then(Value::as_array) {
+        info.insert("plugins".to_owned(), Value::Array(packages.clone()));
+    }
+    config_doc(path, Value::Object(info))
+}
+
+fn mcp_doc(path: &Path) -> Value {
+    let servers = read_json(path)
+        .and_then(|config| config.get("mcpServers").cloned())
+        .filter(Value::is_object)
+        .unwrap_or_else(|| json!({}));
+    config_doc(path, json!({ "mcp": { "servers": servers } }))
+}
+
+/// `GET /api/config`: the Pi agent's settings and MCP documents, then the project's `.pi` ones,
+/// so the last document naming a service wins.
+pub fn config(model: Option<Value>, directory: Option<&str>) -> Value {
+    let agent = agent_dir();
+    let mut docs = Vec::new();
+    let settings = agent.join("settings.json");
+    if settings.is_file() {
+        docs.push(settings_doc(&settings, model.as_ref()));
+    }
+    let mcp = agent.join("mcp.json");
+    if mcp.is_file() {
+        docs.push(mcp_doc(&mcp));
+    }
+    if let Some(root) = project_dir(directory) {
+        let settings = root.join(".pi").join("settings.json");
+        if settings.is_file() {
+            docs.push(settings_doc(&settings, None));
+        }
+        let mcp = root.join(".pi").join("mcp.json");
+        if mcp.is_file() {
+            docs.push(mcp_doc(&mcp));
+        }
+    }
+    Value::Array(docs)
+}

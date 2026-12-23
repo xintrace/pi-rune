@@ -9,9 +9,8 @@
 use std::collections::VecDeque;
 
 use opencode_feature_settings::{
-    ABOUT_NOTICES_OVERLAY_ID, AboutInfo, OVERLAY_ID, SettingsJob, apply_reply, back_to_app,
-    close_settings, execute_request, open_settings_at, open_settings_on_server_tx, page, pages,
-    search, settings_key, toggle_settings,
+    AboutInfo, OVERLAY_ID, SettingsJob, apply_reply, back_to_app, close_settings, execute_request,
+    open_settings_at, open_settings_on_server_tx, page, pages, search, settings_key, toggle_settings,
 };
 use opencode_i18n::t;
 use opencode_kernel::{AppOverlays, Slot};
@@ -37,7 +36,6 @@ pub(crate) static SETTINGS_SPLIT: Slot<SettingsSplit> = Slot::new_untracked_mut(
 /// Overlays hosted inside the `settings` split chunk.
 #[derive(Clone, Copy)]
 pub(crate) enum SettingsOverlay {
-    AboutNotices,
     WorktreeDelete,
     ThemePicker,
     ProviderRemoval,
@@ -171,7 +169,6 @@ pub(crate) async fn load_settings_module() -> SettingsModule {
 
 fn render_overlay_impl(s: &App, p: &Pal, cx: &mut Cx<App>, which: SettingsOverlay) -> Vec<El> {
     match which {
-        SettingsOverlay::AboutNotices => pages::about::notices_dialog(s, p, cx),
         SettingsOverlay::WorktreeDelete => pages::worktrees::dialog(s, p, cx),
         SettingsOverlay::ProviderRemoval if s.settings_open() => pages::providers::confirmation(s, p, cx),
         SettingsOverlay::ProviderRemoval | SettingsOverlay::ThemePicker => Vec::new(),
@@ -180,13 +177,6 @@ fn render_overlay_impl(s: &App, p: &Pal, cx: &mut Cx<App>, which: SettingsOverla
 
 fn dismiss_overlay_impl(s: &mut App, tx: &mut Tx, which: SettingsOverlay) {
     match which {
-        SettingsOverlay::AboutNotices => {
-            tx.instant();
-            pages::about::close_notices(s);
-            if let Some(focus) = s.kernel.overlays.take_dismissed_focus(ABOUT_NOTICES_OVERLAY_ID) {
-                tx.return_focus(focus, tx.focus_visible());
-            }
-        }
         SettingsOverlay::WorktreeDelete => {
             let attempt = match &s.kernel.slots.get(&SETTINGS_PAGES).worktrees.delete.phase {
                 pages::worktrees::Phase::ConfirmingOne { attempt, .. }
@@ -209,7 +199,7 @@ fn dismiss_overlay_impl(s: &mut App, tx: &mut Tx, which: SettingsOverlay) {
 fn key_overlay_impl(s: &mut App, ev: &KeyEvent, tx: &mut Tx, which: SettingsOverlay) -> bool {
     match which {
         SettingsOverlay::ThemePicker => pages::theme_picker::key(s, ev, tx),
-        SettingsOverlay::AboutNotices | SettingsOverlay::WorktreeDelete | SettingsOverlay::ProviderRemoval => false,
+        SettingsOverlay::WorktreeDelete | SettingsOverlay::ProviderRemoval => false,
     }
 }
 

@@ -116,16 +116,18 @@ pub fn wordmark<H: EggHost + 'static>(s: &H, p: &Pal, width: f32, top: Option<f3
     wordmark_row(boxed, false)
 }
 
-/// Pi's compact block mark, laid out on the host's 234×42 grid so the page placement and weight
-/// stay aligned with the surrounding new-session layout.
+/// The `Pi-rune` block wordmark, laid out on the host's 234×42 grid so the page placement and
+/// weight stay aligned with the surrounding new-session layout.
 pub fn pi_logo_at(k: f32, stem: rune::Color) -> El {
-    const RECTS: [(f32, f32, f32, f32); 6] = [
-        (51., 3., 6., 30.),
-        (57., 3., 60., 6.),
-        (111., 9., 6., 18.),
-        (57., 21., 60., 6.),
-        (177., 3., 6., 6.),
-        (177., 15., 6., 24.),
+    // x, y, w, h in the logo's 234×42 units: `P i - r u n e`, 6-unit strokes on 30-unit cells.
+    const RECTS: [(f32, f32, f32, f32); 20] = [
+        (18., 6., 6., 30.), (18., 6., 18., 6.), (30., 6., 6., 18.), (18., 18., 18., 6.),
+        (54., 6., 6., 30.),
+        (78., 18., 18., 6.),
+        (108., 6., 6., 30.), (108., 6., 18., 6.), (120., 6., 6., 12.),
+        (138., 6., 6., 24.), (150., 6., 6., 30.), (138., 30., 18., 6.),
+        (168., 6., 6., 30.), (168., 6., 18., 6.), (180., 6., 6., 30.),
+        (198., 6., 18., 6.), (198., 6., 6., 24.), (198., 18., 18., 6.), (198., 30., 18., 6.), (210., 6., 6., 12.),
     ];
     let mut logo = el().size(234.0 * k, 42.0 * k).dir(rune::Direction::Ltr);
     for (x, y, w, h) in RECTS {

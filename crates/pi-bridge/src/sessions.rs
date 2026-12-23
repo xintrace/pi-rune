@@ -39,6 +39,7 @@ pub struct Session {
     pub thinking: String,
     pub cost: f64,
     pub archived: bool,
+    pub started: bool,
 }
 
 impl Session {
@@ -204,6 +205,7 @@ pub fn scan_sessions(root: &Path, archived: &[String]) -> Vec<Session> {
         let mut id = String::new();
         let mut title = String::new();
         let mut first_user_title = String::new();
+        let mut has_user = false;
         let mut created = 0i64;
         let mut model: Option<ModelRef> = None;
         let mut thinking = String::from("high");
@@ -249,6 +251,7 @@ pub fn scan_sessions(root: &Path, archived: &[String]) -> Vec<Session> {
                 Some("message") if first_user_title.is_empty() => {
                     let Some(message) = entry.get("message") else { continue };
                     if message.get("role").and_then(Value::as_str) == Some("user") {
+                        has_user = true;
                         first_user_title = title_from_text(&message_text(
                             message.get("content").unwrap_or(&Value::Null),
                         ));
@@ -297,6 +300,7 @@ pub fn scan_sessions(root: &Path, archived: &[String]) -> Vec<Session> {
             thinking,
             cost: 0.0,
             archived: archived.iter().any(|archived_id| archived_id == &session_id),
+            started: has_user,
         });
     }
     out.sort_by(|a, b| b.updated.cmp(&a.updated));

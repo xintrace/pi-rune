@@ -18,9 +18,10 @@ use crate::types::{
 };
 use crate::{Settings, list, setting, setting_with};
 
-/// Desktop's defaults, shown as each field's placeholder (`sansDefault`, `monoDefault`,
-/// `terminalDefault`, `packages/app/src/settings/model.tsx:41-45`, `opencode#64797`).
-const UI_DEFAULT: &str = "Inter";
+/// The rows' defaults, shown as each field's placeholder (`sansDefault`, `monoDefault`,
+/// `terminalDefault`, `packages/app/src/settings/model.tsx:41-45`, `opencode#64797`); the UI row's
+/// default is the platform's own face (`UI_FONTS[0]`), not a bundled one.
+const UI_DEFAULT: &str = UI_FONTS[0].name;
 const CODE_DEFAULT: &str = "OpenMono";
 const TERMINAL_DEFAULT: &str = "OpenMono";
 

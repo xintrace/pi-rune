@@ -28,7 +28,6 @@ use super::cx;
 use crate::App;
 use crate::keymap::Section;
 use crate::plugin_host::icons::intern;
-use crate::plugin_host::services;
 use crate::plugin_host::{Life, Tier, app_half, dormant, panels, plugin};
 
 /// Runs `f(...args)` of plugin `i` as a task, then carries out what it asked for.

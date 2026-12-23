@@ -9,7 +9,7 @@ use opencode_ui::palette::{Pal, kit};
 
 use super::{current, input, open_url, provider_id, step_text};
 use crate::machine::{self as conn, Event as Input, State as Conn};
-use crate::ui::{self, BODY, BODY_MED, LABEL};
+use crate::ui::{self, BODY, LABEL};
 use crate::{AuthHost, ConnectHost};
 
 const MONO: TextStyle = TextStyle::new(12.0, 440.0).mono().lh(18.0);

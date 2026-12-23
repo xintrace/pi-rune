@@ -9,7 +9,7 @@ use opencode_ui::popup::{self, Item, Menu as PopupMenu, MenuButton as _, PopupHo
 use opencode_ui::virtual_key::with_prefixed_key;
 use opencode_ui::widgets::{self, DialogSize, Fit, badge, button, dialog_window, sized_modal};
 use rune::machine::Effects;
-use rune::{Align, Color, Cursor, Cx, El, Key, KeyEvent, Link, LinkPaint, TextEdit, TextStyle, Tx, col, el, icon, row, spacer, text};
+use rune::{Align, Color, Cx, El, Key, KeyEvent, Link, LinkPaint, TextEdit, TextStyle, Tx, col, el, icon, row, spacer, text};
 use rune_kit::{Button, ButtonVariant};
 use rune_theme_opencode::icons as ic;
 use opencode_ui::palette::{Pal, kit};
@@ -416,7 +416,7 @@ fn connected_row(s: &dyn SettingsHost, ops: &dyn ProvidersOps, p: &Pal, pi: &Pro
 
 #[inline(never)]
 fn popular_row_frame(p: &Pal, id: &str, name: &str, connect_btn: El) -> El {
-    let mut main = row().gap(8.0).center_y().child(text(name.to_owned()).font(NAME).color(p.text));
+    let main = row().gap(8.0).center_y().child(text(name.to_owned()).font(NAME).color(p.text));
     let copy = col().grow(1.0).shrink().min_w(0.0).gap(6.0).child(main).children(note(id).map(|n| text(n).font(BODY).color(p.muted).wrap()));
     let mark_ink = p.icon;
     with_prefixed_key("settings-popular-", id, |k| row().key(k)).w_full().py(16.0).gap(16.0).center_y()

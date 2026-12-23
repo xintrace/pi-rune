@@ -403,7 +403,7 @@ pub fn register_shell_commands(b: &mut KernelBuilder<App>) {
         CommandEntry::<App>::from_key("zoom-reset", opencode_i18n::key!("desktop.menu.actualSize"), order::ZOOM_RESET, |s, tx| s.zoom_by(0, tx))
             .bind_id(Bind::ZoomReset.id()),
     );
-    // Privacy-safe `.runecap` v1 diagnostic capture (`docs/diagnostic-capture.md`).
+    // Privacy-safe `.runecap` v1 diagnostic capture.
     #[cfg(not(target_arch = "wasm32"))]
     b.add_command(
         CommandEntry::<App>::from_key(

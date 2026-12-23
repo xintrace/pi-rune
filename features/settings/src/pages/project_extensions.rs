@@ -182,7 +182,7 @@ mod view_ops {
     use rune::El;
 
     use super::super::extension_ui::load_failed;
-    use super::{BODY, Lsp, SectionArgs, Tab, lsps, mcp_row, retry_project, section_with, skill_row, tabs};
+    use super::{Lsp, SectionArgs, Tab, lsps, mcp_row, retry_project, section_with, skill_row, tabs};
     use crate::host::SettingsHost;
 
     pub(super) trait ProjectExtensionsOps: 'static {

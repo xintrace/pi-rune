@@ -283,10 +283,27 @@ const fn font(name: &'static str, family: &'static str) -> Font {
     Font { name, family }
 }
 
-/// The UI font row's choices, Desktop's default (Inter) first.
+/// The bundled sans face every UI stack ends on, and the face default SVG text draws in: `Inter`
+/// stays registered at launch, so the system faces ahead of it always have a fallback.
+pub const UI_FALLBACK_FAMILY: &str = "Inter";
+
+/// The platform's own UI sans family list, ahead of the bundled `Inter` fallback: San Francisco on
+/// Apple platforms (`System Font` is Rune's name for the system UI face), Segoe UI on Windows,
+/// fontconfig's sans and Noto on Linux, and the browser's own `system-ui` on the web.
+#[cfg(target_arch = "wasm32")]
+const SYSTEM_UI_FAMILY: &str = "system-ui, Inter";
+#[cfg(all(not(target_arch = "wasm32"), target_vendor = "apple"))]
+const SYSTEM_UI_FAMILY: &str = "System Font, Inter";
+#[cfg(all(not(target_arch = "wasm32"), windows))]
+const SYSTEM_UI_FAMILY: &str = "Segoe UI, Inter";
+#[cfg(all(not(target_arch = "wasm32"), not(windows), not(target_vendor = "apple")))]
+const SYSTEM_UI_FAMILY: &str = "system-ui, Noto Sans, DejaVu Sans, Inter";
+
+/// The UI font row's choices, the platform's system sans first: `UI_FONTS[0]` is the family every
+/// window opens in, and the tail a typed custom family falls back to.
 pub const UI_FONTS: [Font; 4] = [
-    font("Inter", "Inter"),
-    font("SF Pro", "System Font, Inter"),
+    font("System", SYSTEM_UI_FAMILY),
+    font("Inter", UI_FALLBACK_FAMILY),
     font("OpenMono", "OpenMono, Inter"),
     font("Commit Mono", "CommitMono, Inter"),
 ];

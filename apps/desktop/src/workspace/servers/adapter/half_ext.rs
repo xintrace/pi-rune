@@ -507,13 +507,6 @@ impl Checkout {
         xor
     }
 
-    /// Whether any parked server currently has running sessions, queued steering/compaction inbox
-    /// work, or in-flight requests (untracked, zero checkout swaps).
-    #[cfg(not(target_arch = "wasm32"))]
-    pub(crate) fn has_parked_active_work(&self) -> bool {
-        self.has_parked_active_work_where(|_, _| true)
-    }
-
     /// Whether any parked server matching `include` currently has running sessions, queued
     /// steering/compaction inbox work, or in-flight requests (untracked, zero checkout swaps).
     #[cfg(not(target_arch = "wasm32"))]

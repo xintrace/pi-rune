@@ -1,9 +1,12 @@
+mod automations;
 mod api;
 mod context;
 mod extensions;
+mod files;
 mod http;
 mod pi;
 mod providers;
+mod review;
 mod sessions;
 
 use std::path::PathBuf;

@@ -584,14 +584,6 @@ fn timeline_inner_ops(
     )
 }
 
-/// Transcript `t`'s rows, top to bottom, projected afresh ([`rows`] keeps them while what they
-/// read holds).
-#[allow(dead_code)]
-pub(crate) fn project<S: TimelineHost>(s: &S, t: &Transcript) -> Vec<RowSpec> {
-    let inputs = span::Inputs::read(s, t);
-    span::project(s, t, &inputs, 0..inputs.shown(), true).flatten()
-}
-
 /// A selection made in the timeline stops it following its end, as new rows would scroll the
 /// selection, and the Quote toolbar or comment editor standing by it, away (Desktop's timeline
 /// `onClick`: "Following would scroll a selection away", `virtualizer.tsx:1231-1234`). Arriving

@@ -34,7 +34,7 @@ use opencode_ui::themes;
 
 pub use adapter::{apply_args, poll};
 use host::AppearanceHost;
-pub use opencode_feature_settings::{CODE_FONTS, ReduceMotion, UI_FONTS, families, font_index};
+pub use opencode_feature_settings::{CODE_FONTS, ReduceMotion, UI_FALLBACK_FAMILY, UI_FONTS, families, font_index};
 
 pub(super) fn cli_arg(name: &str) -> Option<String> {
     let args = rune::extra_args();
@@ -373,7 +373,7 @@ pub fn launch_color_scheme() -> rune::ColorScheme {
     scheme.color_scheme()
 }
 
-/// `--ui-font <name>` and `--code-font <name>` pick a row's font by name ("SF Pro").
+/// `--ui-font <name>` and `--code-font <name>` pick a row's font by name ("Inter").
 fn apply_font_args(settings: &mut Settings) {
     if let Some(name) = cli_arg("--ui-font") {
         settings.ui_font = font_index(&UI_FONTS, Some(&name));

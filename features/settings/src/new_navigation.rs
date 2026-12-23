@@ -197,15 +197,6 @@ impl NavigationSettings {
         })
     }
 
-    #[allow(dead_code)]
-    fn legacy_layout(&self) -> Option<RowLayout> {
-        match self.row_details {
-            RowDetails::Compact => None,
-            RowDetails::Detailed => Some(RowLayout::default()),
-            RowDetails::Custom => Some(self.row_layout.clone().unwrap_or_else(RowLayout::default_custom)),
-        }
-    }
-
     pub fn to_json(&self) -> Value {
         let actions: Vec<&str> = normalize_row_actions(&self.row_actions).into_iter().map(RowAction::name).collect();
         let mut obj = json!({

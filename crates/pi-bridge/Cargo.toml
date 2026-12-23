@@ -9,4 +9,6 @@ name = "pi-bridge"
 path = "src/main.rs"
 
 [dependencies]
+chrono = "0.4"
+chrono-tz = "0.10"
 serde_json.workspace = true

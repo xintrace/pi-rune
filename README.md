@@ -22,7 +22,8 @@
 
 - macOS (Apple Silicon or Intel), Windows, or Linux.
 - Rust `1.99.1` (pinned by `rust-toolchain.toml`; `rustup` installs it on first build).
-- `pi` on `PATH` — the agent itself. The desktop talks to it through `pi-bridge`.
+- No separate Pi installation for the bundled app: `pi-app.sh` stages the pinned Pi `1.11.0`
+  runtime inside the app. Running `pi-bridge` directly still uses `PI_BIN` or `pi` on `PATH`.
 
 ## Build and run
 
@@ -35,7 +36,8 @@ apps/desktop/scripts/pi-app.sh
 ```
 
 `pi-app.sh` is the one command that produces a working app: it embeds the built-in plugins, bundles
-both binaries into `pi-rune.app`, and starts `pi-bridge` on port `4097` before the window opens.
+the desktop and bridge binaries plus the pinned Pi runtime into `pi-rune.app`, and starts
+`pi-bridge` on port `4097` before the window opens.
 Build logs go to `~/Library/Logs/pi-rune-bridge.log`.
 
 To iterate without reinstalling the bundle:

@@ -3,7 +3,7 @@
 use opencode_kit::integration::MethodKind;
 
 use super::{ClaudePhase, Dialog, Effect, Event, Provider, ReturnTo, Snapshot, Step, Transition, with_step, wrap};
-use crate::machine::{self as conn, Effect as ConnEffect, State as Conn};
+use crate::machine::{self as conn, Effect as ConnEffect};
 
 pub(super) fn models(d: &Dialog, p: &Provider, e: Event) -> Transition {
     match e {
